@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Mythora — Where Code Becomes Art</title>
+<meta name="description" content="Mythora — one photo, a little code, and magic. Creative coding reels: the animation on top, the real code that made it below. Send your favourite photos on Telegram and we turn them into reels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf7ee; --card:#fffdf7; --white:#ffffff;
+  --sage:#b3c6ad; --sage-soft:#dbe7d6; --sage-pale:#eef3e9;
+  --sage-dark:#5d7a5a; --sage-deep:#425c40;
+  --ink:#1f2b1e; --muted:#6c7a68; --faint:#93a18d;
+  --pink:#cf7d8a; --pink-pale:#f7e3e4;
+  --gold:#c99a3c; --gold-pale:#f4ead2;
+  --telegram:#229ed9; --telegram-deep:#1b87bd;
+  --line:#e7dfca; --line-soft:#eee7d4;
+  --radius:22px;
+  --shadow:0 1px 2px rgba(66,92,64,.05),0 10px 30px rgba(66,92,64,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select,textarea{font:inherit}
+button{min-height:40px;cursor:pointer}
+a{color:var(--sage-deep)}
+img{display:block;max-width:100%}
+::selection{background:var(--sage-soft)}
+h1,h2,h3,.serif{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+
+/* ================= sidebar ================= */
+aside{
+  position:fixed;inset:0 auto 0 0;width:302px;z-index:60;
+  background:linear-gradient(180deg,#b8cbb2,#aec3a7);
+  padding:34px 26px 30px;display:flex;flex-direction:column;overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:15px;text-decoration:none;color:var(--ink);padding:2px 2px 24px}
+.brand .logo{
+  width:62px;height:62px;border-radius:50%;background:var(--white);flex:none;
+  display:grid;place-items:center;border:1px solid rgba(66,92,64,.25);overflow:hidden;
+}
+.brand .logo img{width:100%;height:100%;object-fit:cover}
+.brand b{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:1.85rem;font-weight:700;line-height:1.05;display:block}
+.brand small{display:block;font-size:.7rem;letter-spacing:.24em;color:var(--sage-deep);margin-top:3px;font-weight:600}
+.side-rule{height:1px;background:rgba(66,92,64,.35);margin:0 2px 22px}
+aside nav{display:flex;flex-direction:column;gap:4px}
+aside nav a{
+  display:flex;align-items:center;gap:14px;text-decoration:none;color:#2c3d2a;
+  font-size:1.06rem;font-weight:500;padding:13px 16px;border-radius:14px;min-height:50px;
+  transition:background .15s ease;
+}
+aside nav a .ic{width:22px;text-align:center;color:var(--sage-deep);font-size:1rem;flex:none}
+aside nav a:hover{background:rgba(255,255,255,.45)}
+aside nav a.on{background:var(--white);box-shadow:0 4px 16px rgba(66,92,64,.16);font-weight:600}
+aside nav a .badge{
+  margin-left:auto;background:var(--pink);color:#fff;font-size:.78rem;font-weight:700;
+  min-width:27px;height:27px;border-radius:999px;display:grid;place-items:center;padding:0 8px;
+}
+.side-note{margin-top:auto;padding-top:44px;color:#3c513a;font-size:.98rem;line-height:1.65}
+.side-note .moon{font-size:1.3rem;display:block;margin-bottom:8px}
+
+/* ================= main ================= */
+main{margin-left:302px;padding:38px 44px 20px;max-width:1380px}
+.kicker{
+  color:var(--pink);font-size:.82rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;margin:0 0 14px;
+}
+
+/* hero card */
+.hero{
+  background:var(--card);border:1px solid var(--gold-pale);border-radius:30px;
+  box-shadow:var(--shadow);padding:52px 56px;
+  display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center;
+}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.3rem);line-height:1.08;font-weight:600;margin:0 0 20px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--sage-dark)}
+.hero .lede{color:var(--muted);font-size:1.13rem;max-width:36rem;margin:0 0 32px}
+.hero .lede b{color:var(--ink);font-weight:600}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;border-radius:999px;
+  padding:15px 30px;font-weight:600;font-size:1.02rem;min-height:52px;border:1px solid transparent;
+  transition:transform .15s ease,background .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-sage{background:var(--sage-dark);color:#fff}
+.btn-sage:hover{background:var(--sage-deep)}
+.btn-outline{background:var(--white);color:#8a6a1f;border-color:#d9bc7a}
+.btn-outline:hover{border-color:var(--gold)}
+.btn-pale{background:var(--sage-pale);color:var(--sage-deep);border-color:var(--sage-soft);cursor:default}
+.btn-telegram{background:var(--telegram);color:#fff;white-space:nowrap}
+.btn-telegram:hover{background:var(--telegram-deep)}
+.btn-telegram svg{flex:none}
+
+.phone-zone{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone{
+  width:min(262px,74vw);aspect-ratio:9/18.6;border-radius:38px;padding:9px;
+  background:#20291f;box-shadow:0 26px 54px rgba(66,92,64,.28);position:relative;
+}
+.phone::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:80px;height:19px;border-radius:0 0 13px 13px;background:#20291f;z-index:3}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#000}
+.phone .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease}
+.phone .screen img.on{opacity:1}
+.phone-cap{color:var(--muted);font-size:.92rem;text-align:center;margin:0}
+.phone-cap b{color:var(--sage-deep)}
+.dots{display:flex;gap:2px}
+.dots button{width:36px;height:36px;min-height:36px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:#cfd8c6;display:block;transition:.25s}
+.dots button.on i{background:var(--sage-dark);transform:scale(1.35)}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.stat{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px 28px}
+.stat .dash{width:38px;height:5px;border-radius:99px;margin-bottom:20px}
+.stat .lbl{font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.stat .num{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:2.7rem;font-weight:600;line-height:1.15;margin:4px 0 2px}
+.stat .sub{color:var(--faint);font-size:.94rem}
+
+/* sections */
+section{padding:64px 0 6px;scroll-margin-top:20px}
+.sec-head{max-width:46rem;margin-bottom:30px}
+.sec-head h2{font-size:clamp(2rem,4.2vw,2.9rem);font-weight:600;line-height:1.14;margin:0 0 12px}
+.sec-head p{color:var(--muted);margin:0;font-size:1.06rem}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.how article{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:28px}
+.how .dash{width:38px;height:5px;border-radius:99px;margin-bottom:18px}
+.how h3{margin:0 0 7px;font-size:1.35rem;font-weight:600}
+.how p{margin:0;color:var(--muted);font-size:.99rem}
+
+/* gallery */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{
+  background:var(--white);color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:11px 22px;font-weight:600;font-size:.97rem;min-height:46px;
+}
+.filters button:hover{color:var(--sage-deep);border-color:var(--sage)}
+.filters button.on{background:var(--sage-dark);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:18px}
+.card{
+  background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);
+  overflow:hidden;color:var(--ink);width:100%;height:100%;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(66,92,64,.14)}
+.card-main{
+  background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;width:100%;
+  display:flex;flex-direction:column;flex:1;cursor:pointer;font:inherit;
+}
+.downloads{
+  display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap;
+}
+.downloads a{
+  flex:1 1 auto;text-align:center;text-decoration:none;white-space:nowrap;
+  font-size:.85rem;font-weight:600;border-radius:999px;padding:10px 12px;min-height:42px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--sage);color:var(--sage-deep);background:var(--sage-pale);
+  transition:background .15s ease;
+}
+.downloads a:hover{background:var(--sage-soft)}
+.downloads a.code-dl{background:var(--white);border-color:#d9bc7a;color:#8a6a1f}
+.downloads a.code-dl:hover{background:var(--gold-pale)}
+.card .thumb{overflow:hidden;background:#101510;position:relative;display:block}
+.card .thumb img{width:100%;height:auto}
+.card .code-label{
+  display:flex;align-items:center;gap:8px;background:var(--sage-pale);color:var(--sage-deep);
+  font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.06em;
+  padding:7px 16px;border-top:1px solid var(--line-soft);
+}
+.card .code-strip{display:block;background:#0b1020}
+.card .code-strip img{width:100%;height:auto}
+.card .meta{padding:18px 20px 20px;display:block;flex:1}
+.card h3{margin:0 0 4px;font-size:1.28rem;font-weight:600;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.tag{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-bottom:10px;
+}
+.tag.sakura{background:var(--sage-pale);color:var(--sage-deep)}
+.tag.led{background:var(--pink-pale);color:#a34d5a}
+.tag.day{background:var(--gold-pale);color:#8a6a1f;margin-right:6px}
+.card.hide{display:none}
+.gallery-note{color:var(--muted);font-size:.95rem;margin-top:22px}
+
+/* day 100 */
+.day-panel{background:var(--white);border:1px solid var(--line-soft);border-radius:30px;
+  box-shadow:var(--shadow);padding:44px 48px}
+.day-top{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+.day-big{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:clamp(3.4rem,7vw,5rem);font-weight:600;line-height:1}
+.day-big small{font-size:.4em;color:var(--faint)}
+.day-top p{color:var(--muted);margin:0 0 10px;max-width:27rem}
+.bar{height:13px;border-radius:999px;background:var(--sage-pale);overflow:hidden;margin:26px 0 9px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--sage),var(--sage-dark));
+  transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar-label{display:flex;justify-content:space-between;gap:14px;color:var(--faint);font-size:.88rem;margin-bottom:28px;flex-wrap:wrap}
+.day-dots{display:grid;grid-template-columns:repeat(20,1fr);gap:8px;margin-bottom:30px}
+.day-dots i{aspect-ratio:1;border-radius:50%;background:#e9e4d2;display:block}
+.day-dots i.done{background:radial-gradient(circle at 35% 35%,#93b18c,var(--sage-dark) 75%)}
+.day-dots i.done.gold{background:radial-gradient(circle at 35% 35%,#e3c37e,var(--gold) 75%)}
+.day-dots i.next{border:2px solid var(--pink);background:var(--pink-pale);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(207,125,138,0)}50%{box-shadow:0 0 0 6px rgba(207,125,138,.25)}}
+.day-list{display:flex;flex-wrap:wrap;gap:9px}
+.day-list span{background:var(--cream);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:.92rem;color:var(--muted)}
+.day-list span b{color:var(--sage-deep);font-weight:700}
+.day-list span.pending{border-style:dashed;color:#a34d5a}
+.day-list span.pending b{color:#a34d5a}
+
+/* pricing + order */
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:20px;max-width:900px}
+.price{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:32px 30px;display:flex;flex-direction:column;position:relative}
+.price.pop{border:1.5px solid #d9bc7a}
+.price .pop-tag{
+  position:absolute;top:-14px;left:28px;background:var(--gold);color:#fff;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;border-radius:999px;padding:4px 14px;
+}
+.price .dash{width:38px;height:5px;border-radius:99px;margin-bottom:18px}
+.price h3{margin:0 0 2px;font-size:1.4rem;font-weight:600}
+.price .amt{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:2.8rem;font-weight:600;line-height:1.15}
+.price .amt small{font-size:1rem;color:var(--faint);font-family:"Public Sans",sans-serif}
+.price ul{margin:16px 0 26px;padding:0;list-style:none;color:var(--muted);font-size:.98rem;flex:1}
+.price ul li{padding:6px 0 6px 26px;position:relative}
+.price ul li::before{content:"✓";position:absolute;left:2px;color:var(--sage-dark);font-weight:700}
+.price button{
+  width:100%;border-radius:999px;padding:14px;font-weight:600;font-size:1rem;min-height:50px;
+  background:var(--white);color:#8a6a1f;border:1px solid #d9bc7a;
+}
+.price.pop button{background:var(--sage-dark);color:#fff;border-color:transparent}
+.price button:hover{filter:brightness(.97)}
+
+/* telegram photo card */
+.telegram-card{
+  background:var(--white);border:1px solid var(--line-soft);border-radius:30px;
+  box-shadow:var(--shadow);padding:36px 40px;margin-bottom:20px;
+  display:flex;align-items:center;gap:30px;flex-wrap:wrap;
+}
+.telegram-card .tg-icon{
+  width:66px;height:66px;border-radius:50%;background:var(--telegram);flex:none;
+  display:grid;place-items:center;box-shadow:0 10px 24px rgba(34,158,217,.32);
+}
+.telegram-card .tg-text{flex:1;min-width:min(320px,100%)}
+.telegram-card h3{margin:0 0 6px;font-size:1.7rem;font-weight:600}
+.telegram-card p{margin:0;color:var(--muted);font-size:1rem;max-width:38rem}
+.telegram-card p b{color:var(--ink);font-weight:600}
+.telegram-card .tg-action{display:flex;flex-direction:column;align-items:center;gap:9px}
+.telegram-note{color:var(--faint);font-size:.87rem;margin:0;text-align:center;max-width:16rem}
+
+.order{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+form{background:var(--white);border:1px solid var(--line-soft);border-radius:30px;
+  box-shadow:var(--shadow);padding:38px 40px}
+form h3{margin:0 0 6px;font-size:1.7rem;font-weight:600}
+form .form-sub{color:var(--muted);margin:0 0 26px;font-size:.99rem}
+form label{display:block;font-weight:600;font-size:.95rem;margin:0 0 7px}
+form .field{margin-bottom:18px}
+form input[type=text],form select,form textarea{
+  width:100%;background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:14px;
+  padding:13px 16px;min-height:50px;
+}
+form textarea{min-height:100px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--sage-soft);border-color:var(--sage-dark)}
+form .hint{color:var(--faint);font-size:.87rem;margin-top:6px}
+form .submit{
+  width:100%;border:0;border-radius:999px;padding:16px;font-weight:600;font-size:1.04rem;min-height:54px;
+  background:var(--sage-dark);color:#fff;
+}
+form .submit:hover{background:var(--sage-deep)}
+.copied{display:none;margin-top:16px;background:var(--sage-pale);border:1px solid var(--sage-soft);
+  border-radius:14px;padding:14px 17px;font-size:.95rem;color:var(--sage-deep)}
+.copied.show{display:block}
+.steps-card{background:var(--white);border:1px solid var(--line-soft);border-radius:30px;
+  box-shadow:var(--shadow);padding:38px 40px}
+.steps-card h3{margin:0 0 24px;font-size:1.7rem;font-weight:600}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{position:relative;padding:0 0 28px 60px;color:var(--muted);font-size:.99rem}
+.steps li:last-child{padding-bottom:2px}
+.steps li b{color:var(--ink);display:block;font-size:1.06rem;margin-bottom:2px}
+.steps li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:0;top:-2px;width:42px;height:42px;border-radius:50%;
+  background:var(--sage-pale);border:1px solid var(--sage-soft);color:var(--sage-deep);
+  display:grid;place-items:center;font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:1.15rem;font-weight:600;
+}
+.steps li:not(:last-child)::after{
+  content:"";position:absolute;left:20px;top:46px;bottom:4px;width:1px;background:var(--line);
+}
+
+/* about / contact */
+.about{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px;align-items:stretch}
+.about .img-card{background:var(--white);border:1px solid var(--line-soft);border-radius:30px;
+  box-shadow:var(--shadow);padding:16px}
+.about .img-card img{border-radius:20px;width:100%;height:100%;min-height:260px;object-fit:cover}
+.about .text-card{background:var(--white);border:1px solid var(--line-soft);border-radius:30px;
+  box-shadow:var(--shadow);padding:40px 44px}
+.about p{color:var(--muted);margin:0 0 16px}
+.about p:last-child{margin-bottom:0}
+.about p b{color:var(--ink)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-card{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:32px 30px}
+.contact-card .dash{width:38px;height:5px;border-radius:99px;margin-bottom:20px}
+.contact-card h3{margin:0 0 5px;font-size:1.45rem;font-weight:600}
+.contact-card p{margin:0 0 22px;color:var(--muted);font-size:.97rem}
+.contact-card button{
+  background:var(--white);color:var(--sage-deep);border:1px solid var(--sage);
+  border-radius:999px;padding:12px 24px;font-weight:600;min-height:48px;
+}
+.contact-card button:hover{background:var(--sage-pale)}
+footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.94rem}
+.foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.foot img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.foot .mono{font-family:"JetBrains Mono",monospace;color:var(--sage-dark);margin-left:auto;font-size:.86rem}
+
+/* lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:100;background:rgba(31,43,30,.88);backdrop-filter:blur(8px);
+  display:none;place-items:center;padding:20px;
+}
+.lightbox.open{display:grid}
+.lb-box{max-width:400px;width:100%;text-align:center;color:#fff}
+.lb-box img{width:100%;max-height:70vh;object-fit:contain;border-radius:22px;background:#000;margin:0 auto}
+.lb-box h3{margin:18px 0 4px;font-size:1.6rem;font-weight:600}
+.lb-box p{margin:0;color:#d8e2d2}
+.lb-close{
+  position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;
+  background:var(--white);border:0;color:var(--ink);font-size:1.2rem;
+}
+
+/* ================= mobile: sidebar on top ================= */
+@media (max-width:1020px){
+  aside{
+    position:sticky;top:0;width:auto;padding:16px 18px 14px;overflow:visible;
+    box-shadow:0 8px 24px rgba(66,92,64,.14);
+  }
+  .brand{padding-bottom:12px}
+  .brand .logo{width:50px;height:50px}
+  .brand b{font-size:1.5rem}
+  .side-rule{display:none}
+  aside nav{flex-direction:row;flex-wrap:wrap;gap:7px}
+  aside nav a{padding:9px 15px;min-height:42px;font-size:.96rem;border-radius:999px;background:rgba(255,255,255,.35)}
+  aside nav a .ic{display:none}
+  aside nav a .badge{margin-left:2px;min-width:23px;height:23px;font-size:.72rem}
+  .side-note{display:none}
+  main{margin-left:0;padding:24px 18px 16px}
+  .hero{grid-template-columns:1fr;padding:36px 26px;gap:34px}
+  .stats{grid-template-columns:1fr 1fr}
+  .how,.price-grid,.contact-grid{grid-template-columns:1fr}
+  .order,.about{grid-template-columns:1fr}
+  .day-panel{padding:32px 24px}
+  .day-dots{grid-template-columns:repeat(10,1fr)}
+  form,.steps-card,.about .text-card{padding:30px 24px}
+  .telegram-card{padding:30px 24px;gap:20px}
+  .telegram-card .tg-action{align-items:stretch;width:100%}
+  .telegram-card .btn-telegram{justify-content:center}
+  .telegram-note{max-width:none}
+  section{padding-top:50px;scroll-margin-top:150px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .hero-btns .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside>
+  <a class="brand" href="#home">
+    <span class="logo"><img src="assets/dp.jpg" alt="Mythora logo — a golden moon, a sailboat and waves"></span>
+    <span><b>Mythora</b><small>REELS MADE WITH CODE</small></span>
+  </a>
+  <div class="side-rule"></div>
+  <nav aria-label="Website sections" id="sideNav">
+    <a href="#home" class="on"><span class="ic">◆</span>Home</a>
+    <a href="#gallery"><span class="ic">◎</span>Reels Gallery<span class="badge">7</span></a>
+    <a href="#day100"><span class="ic">▦</span>Day 1–100 Series</a>
+    <a href="#order"><span class="ic">₹</span>Custom Reel Order</a>
+    <a href="#about"><span class="ic">☰</span>About</a>
+    <a href="#contact"><span class="ic">✓</span>Contact</a>
+  </nav>
+  <p class="side-note"><span class="moon">🌕</span>
+    A photo arrives, and code brings it to life. The final reel is made only after your approval — nothing without your yes.</p>
+</aside>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <div class="hero" id="home">
+    <div>
+      <p class="kicker">Mythora · Creative Coding Reels</p>
+      <h1>Where <em>code</em> becomes art</h1>
+      <div class="hero-btns">
+        <a class="btn btn-sage" href="#gallery">See the reels</a>
+        <a class="btn btn-outline" href="#order">Get a reel from your photo</a>
+        <span class="btn btn-pale">Day 7 / 100 in progress</span>
+      </div>
+    </div>
+    <div class="phone-zone">
+      <div class="phone" aria-label="Preview of a Mythora reel">
+        <div class="screen" id="phoneScreen"></div>
+      </div>
+      <p class="phone-cap" id="phoneCap"></p>
+      <div class="dots" id="phoneDots" aria-label="Choose a reel"></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="dash" style="background:var(--sage)"></div>
+      <div class="lbl">Reels ready</div>
+      <div class="num">35+</div>
+      <div class="sub">Made from photos, brought to life with code</div>
+    </div>
+    <div class="stat">
+      <div class="dash" style="background:var(--pink)"></div>
+      <div class="lbl">Day series</div>
+      <div class="num">7 / 100</div>
+      <div class="sub">One hundred days, one hundred code scenes</div>
+    </div>
+    <div class="stat">
+      <div class="dash" style="background:var(--gold)"></div>
+      <div class="lbl">Styles</div>
+      <div class="num">2</div>
+      <div class="sub">LED Glow and Sakura / Real</div>
+    </div>
+    <div class="stat">
+      <div class="dash" style="background:var(--sage)"></div>
+      <div class="lbl">Reels pack</div>
+      <div class="num">₹199<span style="font-size:1.2rem;color:var(--faint)"> / 10 reels</span></div>
+      <div class="sub">The 50-reel pack is ₹599</div>
+    </div>
+  </div>
+
+  <div class="how">
+    <article>
+      <div class="dash" style="background:var(--sage)"></div>
+      <h3>1 · Send your photos</h3>
+      <p>Send your favourite photos on Telegram — flowers, your cat, a special moment — or just tell us the topic.</p>
+    </article>
+    <article>
+      <div class="dash" style="background:var(--gold)"></div>
+      <h3>2 · Code builds it</h3>
+      <p>The whole scene is built with Three.js code — the light, the movement, the camera, everything.</p>
+    </article>
+    <article>
+      <div class="dash" style="background:var(--pink)"></div>
+      <h3>3 · Your reel is ready</h3>
+      <p>In the final reel, the animation plays on top and the real code runs below — both together.</p>
+    </article>
+  </div>
+
+  <!-- ================= GALLERY ================= -->
+  <section id="gallery">
+    <div class="sec-head">
+      <p class="kicker">Reels Gallery</p>
+      <h2>Reels made with code</h2>
+      <p>Day 1 to Day 7, in order. Every card shows the reel's photo on top and the real code that made it below. Tap any card to see it bigger — or download the scene as an HTML file, and the full original code with it.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Category filter">
+      <button type="button" data-f="all" class="on">All reels</button>
+      <button type="button" data-f="sakura">Sakura / Real</button>
+      <button type="button" data-f="led">LED Glow</button>
+      <button type="button" data-f="flowers">Flowers</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="gallery-note" id="galleryNote"></p>
+  </section>
+
+  <!-- ================= DAY 1-100 ================= -->
+  <section id="day100">
+    <div class="sec-head">
+      <p class="kicker">100 Days of Code Art</p>
+      <h2>Day 1–100 series</h2>
+      <p>One hundred days, one hundred scenes — from nature to the ocean, the sky to the city, and finally,
+        on Day 100, the Mythora logo built from code. The list is locked, and the journey is on.</p>
+    </div>
+    <div class="day-panel">
+      <div class="day-top">
+        <div class="day-big">7<small> / 100</small></div>
+        <p>Scenes from Day 1 to Day 7 are done and posted. Every green dot is a finished
+          reel — and the journey to Day 100 continues, one scene at a time.</p>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="dayBar"></i></div>
+      <div class="bar-label"><span>Day 1 · Moonlit Ocean</span><span>Day 100 · Mythora Logo</span></div>
+      <div class="day-dots" id="dayDots" aria-label="Progress of the 100 days: Day 1 to Day 7 ready, Day 8 is next"></div>
+      <div class="day-list">
+        <span><b>Day 1</b> Moonlit Ocean</span>
+        <span><b>Day 2</b> Word Bouquet</span>
+        <span><b>Day 3</b> Blue LED Flowers</span>
+        <span><b>Day 4</b> White Rose</span>
+        <span><b>Day 5</b> Red Tulip</span>
+        <span><b>Day 6</b> Campfire</span>
+        <span><b>Day 7</b> Cherry Blossom</span>
+        <span class="pending"><b>Day 8+</b> The journey continues…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ORDER ================= -->
+  <section id="order">
+    <div class="sec-head">
+      <p class="kicker">Pricing Plans · Custom Order</p>
+      <h2>Reel packs, or a reel from your own photo</h2>
+      <p>Choose a pack and send your favourite photos on Telegram — we make the reels from your photos.
+        For a custom reel, you get a preview first; the final is made only if you love it.</p>
+    </div>
+
+    <div class="price-grid">
+      <article class="price">
+        <div class="dash" style="background:var(--sage)"></div>
+        <h3>10 Reels Pack</h3>
+        <div class="amt">₹199 <small>/ 10 reels</small></div>
+        <ul>
+          <li>Send your 10 favourite photos on Telegram</li>
+          <li>We make 10 reels from your photos</li>
+          <li>LED Glow + Sakura, both styles</li>
+          <li>Cover photo, caption and song suggestion with every reel</li>
+        </ul>
+        <button type="button" data-plan="10 Reels Pack — ₹199">Choose this pack</button>
+      </article>
+      <article class="price pop">
+        <span class="pop-tag">BEST VALUE · LOWEST PRICE PER REEL</span>
+        <div class="dash" style="background:var(--gold)"></div>
+        <h3>50 Reels Pack</h3>
+        <div class="amt">₹599 <small>/ 50 reels</small></div>
+        <ul>
+          <li>Send your 50 favourite photos on Telegram</li>
+          <li>We make 50 reels from exactly those photos</li>
+          <li>Post one a day — a month and a half of content</li>
+          <li>Flowers, cats, LED, Sakura — every category</li>
+          <li>Caption and song suggestion with every reel</li>
+        </ul>
+        <button type="button" data-plan="50 Reels Pack — ₹599">Choose this pack</button>
+      </article>
+    </div>
+
+    <!-- Telegram: replace the href="#" below with your Telegram link -->
+    <div class="telegram-card">
+      <span class="tg-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M21.9 4.4 19 18.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 12.1 2.8 10.7c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3 1.9Z" fill="#fff"/></svg>
+      </span>
+      <div class="tg-text">
+        <h3>Send your photos on Telegram</h3>
+        <p>Pick your favourite photos and send them to us on Telegram — <b>50 photos for the 50 Reels Pack</b>,
+          10 for the 10 Reels Pack. We then make your reels from exactly those photos, one by one.</p>
+      </div>
+      <div class="tg-action">
+        <a class="btn btn-telegram" id="telegramLink" href="#" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.9 4.4 19 18.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 12.1 2.8 10.7c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3 1.9Z" fill="#fff"/></svg>
+          Send photos on Telegram
+        </a>
+        <p class="telegram-note" id="telegramNote" role="status">Our Telegram link will be added here soon.</p>
+      </div>
+    </div>
+
+    <div class="order">
+      <form id="orderForm" novalidate>
+        <h3>Order form</h3>
+        <p class="form-sub">Fill in the form — your order message will be ready and copied for you.</p>
+        <div class="field">
+          <label for="fName">Your name</label>
+          <input type="text" id="fName" name="name" placeholder="For example: Rahul" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="fPlan">Which plan?</label>
+          <select id="fPlan" name="plan">
+            <option>10 Reels Pack — ₹199</option>
+            <option selected>50 Reels Pack — ₹599</option>
+            <option>Not sure yet, I want to talk first</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fStyle">Which style do you like?</label>
+          <select id="fStyle" name="style">
+            <option>LED Glow — glowing dots in the dark</option>
+            <option>Sakura / Real — true to life, with falling petals</option>
+            <option>Make both</option>
+            <option>You suggest</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fWhat">What should the reels be of?</label>
+          <textarea id="fWhat" name="what" placeholder="For example: I have 50 photos of my cat and flowers, I want reels of those. Or: a bouquet of flowers for my mother's birthday…"></textarea>
+          <p class="hint">Photos are not uploaded here — send them on Telegram using the link above, along with your order message.</p>
+        </div>
+        <button class="submit" type="submit">Copy my order message</button>
+        <p class="copied" id="copiedMsg" role="status"></p>
+      </form>
+
+      <div class="steps-card">
+        <h3>How it works</h3>
+        <ol class="steps">
+          <li><b>Fill the form, copy the message</b>
+            One tap and your order message is ready and copied.</li>
+          <li><b>Send your photos on Telegram</b>
+            Open the Telegram link above, paste your message, and send your favourite photos —
+            50 photos for the 50 Reels Pack, 10 for the 10 Reels Pack. We make your reels from those very photos.</li>
+          <li><b>Watch the preview</b>
+            You get a preview first. Want something changed? Tell us — the final is made only after your yes.</li>
+          <li><b>Get your final reels</b>
+            Finished reels with cover photos and captions — ready to post.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="sec-head">
+      <p class="kicker">About Mythora</p>
+      <h2>What is Mythora?</h2>
+    </div>
+    <div class="about">
+      <div class="img-card">
+        <img src="assets/banner.jpg" alt="Mythora banner — a golden pixel moon, a sailboat, waves and a lighthouse">
+      </div>
+      <div class="text-card">
+        <p><b>Mythora is only for reels</b> — and every reel is made with code. No ready-made video-editor
+          effects, no stock models. The flower that blooms, the cat that blinks, the moon that glows —
+          all of it is the craft of JavaScript and Three.js code.</p>
+        <p>That is why every reel comes in two halves: <b>the animation building on top, and the real code
+          below</b> that is making it. Viewers see the magic — and also how the magic was made.</p>
+        <p>Right now the <b>Day 1–100 series</b> is running — one hundred code scenes in one hundred days.
+          Alongside it, photo-based reels are made too: in LED Glow style, glowing dots on darkness, and
+          in Sakura style, a true-to-life world where petals keep falling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="sec-head">
+      <p class="kicker">Contact</p>
+      <h2>Talk to us, get your reel made</h2>
+      <p>Have an idea for a new reel, want a reel from your own photos, or just want to watch the magic — you will find us here.</p>
+    </div>
+    <div class="contact-grid">
+      <article class="contact-card">
+        <div class="dash" style="background:var(--pink)"></div>
+        <h3>Instagram</h3>
+        <p>Daily reels and new scenes, every day. Handle: <b>@myhtora</b></p>
+        <button type="button" data-copy="@myhtora">Copy the handle</button>
+      </article>
+      <article class="contact-card">
+        <div class="dash" style="background:var(--gold)"></div>
+        <h3>YouTube Shorts</h3>
+        <p>The Day 1–100 series and all our code reels, as Shorts. Channel: <b>@myhtora</b></p>
+        <button type="button" data-copy="@myhtora">Copy the handle</button>
+      </article>
+      <article class="contact-card">
+        <div class="dash" style="background:var(--sage)"></div>
+        <h3>Custom Order</h3>
+        <p>Want reels from your own photos? Fill in the form above and send your photos on Telegram.</p>
+        <button type="button" data-goto="#order">Open the order form</button>
+      </article>
+    </div>
+    <p class="gallery-note" id="contactNote" role="status"></p>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <img src="assets/dp.jpg" alt="">
+      <span><b style="color:var(--ink)">Mythora</b> — where code becomes art.<br>
+      One photo, a little code, and magic.</span>
+      <span class="mono">&lt;/&gt; made with code</span>
+    </div>
+  </footer>
+</main>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+  <div class="lb-box">
+    <img id="lbImg" src="assets/dp.jpg" alt="">
+    <h3 id="lbTitle"></h3>
+    <p id="lbText"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- reel data (real, finished reels) ---------- */
+  var REELS = [
+    {img:"day1-moonlit-ocean-clean",    dl:"day1-moonlit-ocean",    day:1, title:"Moonlit Ocean",    tag:"Sakura / Real", cats:"sakura",         text:"a sailboat under the moon 🌕 coded, not bought", song:""},
+    {img:"day2-word-bouquet-clean",     dl:"day2-word-bouquet",     day:2, title:"Word Bouquet",     tag:"Sakura / Real", cats:"sakura flowers", text:"love me (oh baby) — a bouquet made of words 💐", song:""},
+    {img:"day3-blue-led-flowers-clean", dl:"day3-blue-led-flowers", day:3, title:"Blue LED Flowers", tag:"LED Glow",      cats:"led flowers",    text:"blue flowers in glowing dots 💙 Suggested by @xo.s.xom", song:""},
+    {img:"day4-white-rose-clean",       dl:"day4-white-rose",       day:4, title:"White Rose",       tag:"LED Glow",      cats:"led flowers",    text:"a white rose, glowing 🤍", song:"“All of Me” — John Legend"},
+    {img:"day5-red-tulip-clean",        dl:"day5-red-tulip",        day:5, title:"Red Tulip",        tag:"LED Glow",      cats:"led flowers",    text:"every petal a glowing dot 🌷", song:"“La Vie En Rose” — Édith Piaf"},
+    {img:"day6-campfire-clean",         dl:"day6-campfire",         day:6, title:"Campfire",         tag:"Sakura / Real", cats:"sakura",         text:"a campfire night under the trees 🔥 coded, not bought", song:""},
+    {img:"day7-cherry-blossom-clean",   dl:"day7-cherry-blossom",   day:7, title:"Cherry Blossom",   tag:"LED Glow",      cats:"led flowers",    text:"a cherry blossom branch in light 🌸", song:"“Pink + White” — Frank Ocean"}
+  ];
+
+  /* ---------- hero phone rotation ---------- */
+  var phoneReels = REELS;
+  var screen = document.getElementById("phoneScreen"),
+      cap = document.getElementById("phoneCap"),
+      dotsBox = document.getElementById("phoneDots"),
+      cur = 0, timer = null;
+  phoneReels.forEach(function(r, i){
+    var im = document.createElement("img");
+    im.src = "assets/full-" + r.img + ".jpg";
+    im.alt = "Day " + r.day + " " + r.title + " reel — photo on top, code below";
+    if (i === 0) im.className = "on";
+    screen.appendChild(im);
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", "Show Day " + r.day + " " + r.title);
+    b.innerHTML = "<i></i>";
+    if (i === 0) b.className = "on";
+    b.addEventListener("click", function(){ show(i); restart(); });
+    dotsBox.appendChild(b);
+  });
+  function show(i){
+    cur = i;
+    var imgs = screen.children, ds = dotsBox.children;
+    for (var k = 0; k < imgs.length; k++){
+      imgs[k].className = k === i ? "on" : "";
+      ds[k].className = k === i ? "on" : "";
+    }
+    cap.innerHTML = "<b>Day " + phoneReels[i].day + " · " + phoneReels[i].title + "</b> · photo on top, the real code below";
+  }
+  function restart(){
+    clearInterval(timer);
+    if (!reduced) timer = setInterval(function(){ show((cur + 1) % phoneReels.length); }, 4200);
+  }
+  show(0); restart();
+
+  /* ---------- gallery ---------- */
+  var grid = document.getElementById("grid"), note = document.getElementById("galleryNote");
+  REELS.forEach(function(r){
+    var card = document.createElement("article");
+    card.className = "card"; card.dataset.cats = r.cats;
+    var tagCls = r.tag.indexOf("LED") === 0 ? "led" : "sakura";
+    card.innerHTML =
+      '<button type="button" class="card-main" aria-label="View Day ' + r.day + ' ' + r.title + ' bigger">' +
+      '<span class="thumb"><img loading="lazy" src="assets/' + r.img + '.jpg" alt="Photo from the ' + r.title + ' reel"></span>' +
+      '<span class="code-label">&lt;/&gt; THE CODE BEHIND IT</span>' +
+      '<span class="code-strip"><img loading="lazy" src="assets/code-' + r.img + '.jpg" alt="The code that made ' + r.title + '"></span>' +
+      '<span class="meta"><span class="tag day">Day ' + r.day + '</span><span class="tag ' + tagCls + '">' + r.tag + '</span><h3>' + r.title + '</h3><p>' + r.text + '</p></span>' +
+      '</button>' +
+      '<span class="downloads">' +
+      '<a href="assets/downloads/' + r.dl + '.html" download="' + r.dl + '.html" aria-label="Download the Day ' + r.day + ' ' + r.title + ' scene as an HTML file">⬇ HTML file</a>' +
+      '<a class="code-dl" href="assets/downloads/' + r.dl + '.js" download="' + r.dl + '.js" aria-label="Download the full Day ' + r.day + ' ' + r.title + ' code">⬇ Full code</a>' +
+      '</span>';
+    card.querySelector(".card-main").addEventListener("click", function(){ openLb(r); });
+    grid.appendChild(card);
+  });
+  function applyFilter(f){
+    var shown = 0;
+    Array.prototype.forEach.call(grid.children, function(card){
+      var ok = f === "all" || (" " + card.dataset.cats + " ").indexOf(" " + f + " ") > -1;
+      card.classList.toggle("hide", !ok);
+      if (ok) shown++;
+    });
+    note.textContent = shown + " reels shown — Day 1 to Day 7, in the order they were posted. 🌕";
+  }
+  applyFilter("all");
+  document.getElementById("filters").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    Array.prototype.forEach.call(this.children, function(x){ x.classList.toggle("on", x === b); });
+    applyFilter(b.dataset.f);
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById("lightbox");
+  function openLb(r){
+    document.getElementById("lbImg").src = "assets/full-" + r.img + ".jpg";
+    document.getElementById("lbImg").alt = r.title + " — the full reel, animation on top and code below";
+    document.getElementById("lbTitle").textContent = "Day " + r.day + " · " + r.title;
+    document.getElementById("lbText").textContent =
+      "The reel photo on top, its code below. " + r.text + (r.song ? "  ·  Song: " + r.song : "");
+    lb.classList.add("open");
+    document.getElementById("lbClose").focus();
+  }
+  function closeLb(){ lb.classList.remove("open"); }
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+  addEventListener("keydown", function(e){ if (e.key === "Escape") closeLb(); });
+
+  /* ---------- day 1-100 dots ---------- */
+  var done = {1:1,2:1,3:1,4:1,5:1,6:1,7:1};
+  var dots = document.getElementById("dayDots"), html = "";
+  for (var d = 1; d <= 100; d++)
+    html += '<i class="' + (done[d] ? "done" + (d % 4 === 0 ? " gold" : "") : d === 8 ? "next" : "") + '" title="Day ' + d + '"></i>';
+  dots.innerHTML = html;
+  var bar = document.getElementById("dayBar");
+  if ("IntersectionObserver" in window && !reduced){
+    new IntersectionObserver(function(es, ob){
+      es.forEach(function(en){ if (en.isIntersecting){ bar.style.width = "7%"; ob.disconnect(); } });
+    }, {threshold:.3}).observe(bar);
+  } else bar.style.width = "7%";
+
+  /* ---------- sidebar active link ---------- */
+  var navLinks = document.querySelectorAll("#sideNav a");
+  if ("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){
+          a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id);
+        });
+      });
+    }, {rootMargin:"-30% 0px -60% 0px"});
+    ["home","gallery","day100","order","about","contact"].forEach(function(id){
+      var el = document.getElementById(id); if (el) spy.observe(el);
+    });
+  }
+
+  /* ---------- pricing -> form ---------- */
+  var planSel = document.getElementById("fPlan");
+  document.querySelectorAll("[data-plan]").forEach(function(b){
+    b.addEventListener("click", function(){
+      planSel.value = b.dataset.plan;
+      document.getElementById("orderForm").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+      document.getElementById("fName").focus({preventScroll:true});
+    });
+  });
+
+  /* ---------- telegram link (placeholder until the real link is added) ---------- */
+  var tgLink = document.getElementById("telegramLink");
+  tgLink.addEventListener("click", function(e){
+    if (tgLink.getAttribute("href") === "#"){
+      e.preventDefault();
+      document.getElementById("telegramNote").textContent =
+        "Our Telegram link is coming here soon — send your 50 favourite photos there and we will make your reels from them.";
+    }
+  });
+
+  /* ---------- copy helper ---------- */
+  function copyText(t, doneFn){
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(doneFn, function(){ fallback(); });
+    else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      ta.remove(); doneFn();
+    }
+  }
+  document.getElementById("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var what = document.getElementById("fWhat").value.trim();
+    var msg =
+      "Hello Mythora! 🌕 I want to order reels.\n" +
+      "Name: " + (name || "(name not written)") + "\n" +
+      "Plan: " + planSel.value + "\n" +
+      "Style: " + document.getElementById("fStyle").value + "\n" +
+      "What to make: " + (what || "(I am sending my photos, please make reels from those)") + "\n" +
+      "I am sending my photos with this message on Telegram. 📸";
+    copyText(msg, function(){
+      var box = document.getElementById("copiedMsg");
+      box.textContent = "✓ Your order message is copied! Now open the Telegram link above, paste this message, and send your photos with it — 50 photos for the 50 Reels Pack, 10 for the 10 Reels Pack.";
+      box.classList.add("show");
+    });
+  });
+
+  /* ---------- contact buttons ---------- */
+  var cNote = document.getElementById("contactNote");
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      copyText(b.dataset.copy, function(){
+        cNote.textContent = "✓ " + b.dataset.copy + " copied — search for it on Instagram / YouTube to reach Mythora. 🌕";
+      });
+    });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelector(b.dataset.goto).scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    });
+  });
+})();
+</script>
+</body>
+</html>
