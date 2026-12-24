@@ -719,7 +719,7 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
       cur = 0, timer = null;
   phoneReels.forEach(function(r, i){
     var im = document.createElement("img");
-    im.src = "assets/full-" + r.img + ".jpg";
+    im.src = "mythora-assets-part2/assets/full-" + r.img + ".jpg";
     im.alt = "Day " + r.day + " " + r.title + " reel — photo on top, code below";
     if (i === 0) im.className = "on";
     screen.appendChild(im);
@@ -753,14 +753,14 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
     var tagCls = r.tag.indexOf("LED") === 0 ? "led" : "sakura";
     card.innerHTML =
       '<button type="button" class="card-main" aria-label="View Day ' + r.day + ' ' + r.title + ' bigger">' +
-      '<span class="thumb"><img loading="lazy" src="assets/' + r.img + '.jpg" alt="Photo from the ' + r.title + ' reel"></span>' +
+      '<span class="thumb"><img loading="lazy" src="mythora-assets-part1/assets/' + r.img + '.jpg" alt="Photo from the ' + r.title + ' reel"></span>' +
       '<span class="code-label">&lt;/&gt; THE CODE BEHIND IT</span>' +
-      '<span class="code-strip"><img loading="lazy" src="assets/code-' + r.img + '.jpg" alt="The code that made ' + r.title + '"></span>' +
+      '<span class="code-strip"><img loading="lazy" src="mythora-assets-part1/assets/code-' + r.img + '.jpg" alt="The code that made ' + r.title + '"></span>' +
       '<span class="meta"><span class="tag day">Day ' + r.day + '</span><span class="tag ' + tagCls + '">' + r.tag + '</span><h3>' + r.title + '</h3><p>' + r.text + '</p></span>' +
       '</button>' +
       '<span class="downloads">' +
-      '<a href="assets/downloads/' + r.dl + '.html" download="' + r.dl + '.html" aria-label="Download the Day ' + r.day + ' ' + r.title + ' scene as an HTML file">⬇ HTML file</a>' +
-      '<a class="code-dl" href="assets/downloads/' + r.dl + '.js" download="' + r.dl + '.js" aria-label="Download the full Day ' + r.day + ' ' + r.title + ' code">⬇ Full code</a>' +
+      '<a href="' + (r.day<=3?'mythora-assets-part1':'mythora-assets-part2') + '/assets/downloads/' + r.dl + '.html" download="' + r.dl + '.html" aria-label="Download the Day ' + r.day + ' ' + r.title + ' scene as an HTML file">⬇ HTML file</a>' +
+      '<a class="code-dl" href="' + (r.day<=3?'mythora-assets-part1':'mythora-assets-part2') + '/assets/downloads/' + r.dl + '.js" download="' + r.dl + '.js" aria-label="Download the full Day ' + r.day + ' ' + r.title + ' code">⬇ Full code</a>' +
       '</span>';
     card.querySelector(".card-main").addEventListener("click", function(){ openLb(r); });
     grid.appendChild(card);
@@ -784,7 +784,7 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:34px 0 44px;colo
   /* ---------- lightbox ---------- */
   var lb = document.getElementById("lightbox");
   function openLb(r){
-    document.getElementById("lbImg").src = "assets/full-" + r.img + ".jpg";
+    document.getElementById("lbImg").src = "mythora-assets-part2/assets/full-" + r.img + ".jpg";
     document.getElementById("lbImg").alt = r.title + " — the full reel, animation on top and code below";
     document.getElementById("lbTitle").textContent = "Day " + r.day + " · " + r.title;
     document.getElementById("lbText").textContent =
